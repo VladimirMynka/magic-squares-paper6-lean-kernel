@@ -1,0 +1,6 @@
+name = "DeepKernelCert"
+version = "0.1.0"
+defaultTargets = ["DeepKernelCert"]
+
+[[lean_lib]]
+name = "DeepKernelCert"

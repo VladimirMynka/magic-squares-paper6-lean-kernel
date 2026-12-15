@@ -1,0 +1,226 @@
+stack KiB 8192, LEAN_NUM_THREADS=1, fresh export without .lake
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit=0 wall_seconds=0.363898 max_child_RSS_KiB=83884
++ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+exit=0 wall_seconds=0.064269 max_child_RSS_KiB=98996
++ node --version
+v22.23.2
+exit=0 wall_seconds=0.006480 max_child_RSS_KiB=18140
++ node --check tools/action.cjs
+exit=0 wall_seconds=0.034959 max_child_RSS_KiB=39748
++ node --check tools/checks.cjs
+exit=0 wall_seconds=0.038849 max_child_RSS_KiB=39808
++ node --check tools/equations.cjs
+exit=0 wall_seconds=0.039188 max_child_RSS_KiB=39904
++ node --check tools/hermite.cjs
+exit=0 wall_seconds=0.097948 max_child_RSS_KiB=39820
++ node --check tools/lattice.cjs
+exit=0 wall_seconds=0.044001 max_child_RSS_KiB=39912
++ node --check tools/meridian-summary.cjs
+exit=0 wall_seconds=0.067218 max_child_RSS_KiB=39956
++ node --check tools/meridian.cjs
+exit=0 wall_seconds=0.044961 max_child_RSS_KiB=39872
++ node --check tools/planes.cjs
+exit=0 wall_seconds=0.075054 max_child_RSS_KiB=39980
++ node --check tools/raw.cjs
+exit=0 wall_seconds=0.085988 max_child_RSS_KiB=39896
++ node --check tools/records.cjs
+exit=0 wall_seconds=0.071258 max_child_RSS_KiB=39872
++ node --check tools/summary.cjs
+exit=0 wall_seconds=0.053660 max_child_RSS_KiB=39896
++ sh -n tools/axioms.sh
+exit=0 wall_seconds=0.014195 max_child_RSS_KiB=13196
++ lake build
+✔ [2/120] Built DeepKernelCert.RecordData (3.5s)
+✔ [3/120] Built DeepKernelCert.EquationData (22s)
+✔ [4/120] Built DeepKernelCert.ActionData (2.0s)
+✔ [5/120] Built DeepKernelCert.LatticeData (27s)
+✔ [6/120] Built DeepKernelCert.Planes (4.5s)
+✔ [7/120] Built DeepKernelCert.BinaryData (32s)
+✔ [8/120] Built DeepKernelCert.RawData (9.0s)
+✔ [9/120] Built DeepKernelCert.UnrestrictedMod125 (44s)
+✔ [18/120] Built DeepKernelCert.Genus0Mod5Exhaustion (57s)
+✔ [20/120] Built DeepKernelCert.OrbitChecks (51s)
+✔ [21/120] Built DeepKernelCert.Directory (1.3s)
+✔ [22/120] Built DeepKernelCert.LatticeOps (839ms)
+✔ [26/120] Built DeepKernelCert.BinaryOps (692ms)
+✔ [28/120] Built DeepKernelCert.DirectoryChecks (3.4s)
+✔ [29/120] Built DeepKernelCert.LineRecords (1.1s)
+✔ [30/120] Built DeepKernelCert.PostedMinor (55s)
+✔ [31/120] Built DeepKernelCert.RawOps (953ms)
+✔ [32/120] Built DeepKernelCert.DualChecks (89s)
+✔ [33/120] Built DeepKernelCert.Gram (1.3s)
+✔ [38/120] Built DeepKernelCert.BinaryChecks (126s)
+✔ [42/120] Built DeepKernelCert.LineChecks (9.8s)
+✔ [43/120] Built DeepKernelCert.ConicRecords (4.2s)
+✔ [44/120] Built DeepKernelCert.Annihilator (4.1s)
+✔ [45/120] Built DeepKernelCert.HermiteSmall (28s)
+✔ [46/120] Built DeepKernelCert.RawPart3 (31s)
+✔ [47/120] Built DeepKernelCert.RawPart2 (15s)
+✔ [48/120] Built DeepKernelCert.RawPart1 (20s)
+✔ [49/120] Built DeepKernelCert.RawPart0 (21s)
+✔ [50/120] Built DeepKernelCert.Action (655ms)
+✔ [51/120] Built DeepKernelCert.GramChecks (39s)
+✔ [55/120] Built DeepKernelCert.MeridianOps (1.1s)
+✔ [64/120] Built DeepKernelCert.PicardRank426 (5.9s)
+✔ [65/120] Built DeepKernelCert.Hermite (1.3s)
+✔ [66/120] Built DeepKernelCert.Cohomology (483ms)
+✔ [67/120] Built DeepKernelCert.Meridian254 (9.0s)
+✔ [68/120] Built DeepKernelCert.Meridian494 (7.7s)
+✔ [69/120] Built DeepKernelCert.Meridian506 (8.4s)
+✔ [70/120] Built DeepKernelCert.Meridian381 (8.5s)
+✔ [71/120] Built DeepKernelCert.Meridian319 (11s)
+✔ [72/120] Built DeepKernelCert.Meridian367 (10s)
+✔ [73/120] Built DeepKernelCert.Meridian351 (8.4s)
+✔ [74/120] Built DeepKernelCert.Meridian382 (8.5s)
+✔ [75/120] Built DeepKernelCert.Meridian510 (34s)
+✔ [76/120] Built DeepKernelCert.Meridian383 (39s)
+✔ [77/120] Built DeepKernelCert.Meridian495 (30s)
+✔ [78/120] Built DeepKernelCert.FullOps (355ms)
+✔ [80/120] Built DeepKernelCert.FreeBraid (496ms)
+✔ [96/120] Built DeepKernelCert.CohomologyChecks (22s)
+✔ [97/120] Built DeepKernelCert.Cohomology511 (43s)
+✔ [98/120] Built DeepKernelCert.Meridian511 (59s)
+✔ [99/120] Built DeepKernelCert.SignedBraid (817ms)
+✔ [104/120] Built DeepKernelCert.MeridianReduction (374ms)
+✔ [105/120] Built DeepKernelCert.Isolation (594ms)
+✔ [108/120] Built DeepKernelCert.SignedChecks (164s)
+✔ [110/120] Built DeepKernelCert.FreeBraidChecks (10s)
+✔ [112/120] Built DeepKernelCert.IntegralNS12Masks (415ms)
+✔ [114/120] Built DeepKernelCert.MainTheorems (316ms)
+ℹ [116/120] Built DeepKernelCert.AxiomCheck (383ms)
+info: DeepKernelCert/AxiomCheck.lean:2:0: 'DeepKernelCert.Posted.excluded' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:3:0: 'DeepKernelCert.Posted.annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:4:0: 'DeepKernelCert.Posted.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:5:0: 'DeepKernelCert.Posted.upper424' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:6:0: 'DeepKernelCert.Meridian.independentPivots' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:7:0: 'DeepKernelCert.Meridian.transformStart' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:8:0: 'DeepKernelCert.Meridian.transformMiddle' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:9:0: 'DeepKernelCert.Meridian.transformEnd' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:10:0: 'DeepKernelCert.NS.cohomology511' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:11:0: 'DeepKernelCert.NS.cohomology495' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:12:0: 'DeepKernelCert.NS.cohomology383' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:13:0: 'DeepKernelCert.NS.cohomology510' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:14:0: 'DeepKernelCert.NS.cohomology382' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:15:0: 'DeepKernelCert.NS.cohomology351' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:16:0: 'DeepKernelCert.NS.cohomology367' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:17:0: 'DeepKernelCert.NS.cohomology319' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:18:0: 'DeepKernelCert.NS.cohomology381' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:19:0: 'DeepKernelCert.NS.cohomology506' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:20:0: 'DeepKernelCert.NS.cohomology494' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:21:0: 'DeepKernelCert.NS.cohomology254' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:22:0: 'DeepKernelCert.Posted.centreEquations' does not depend on any axioms
+info: DeepKernelCert/AxiomCheck.lean:23:0: 'DeepKernelCert.Posted.conicEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:24:0: 'DeepKernelCert.Posted.orbitTranscription' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:25:0: 'DeepKernelCert.Posted.laterExclusion' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:26:0: 'DeepKernelCert.NS.dual511' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:27:0: 'DeepKernelCert.NS.dual495' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:28:0: 'DeepKernelCert.NS.dual383' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:29:0: 'DeepKernelCert.NS.dual510' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:30:0: 'DeepKernelCert.NS.dual382' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:31:0: 'DeepKernelCert.NS.dual351' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:32:0: 'DeepKernelCert.NS.dual367' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:33:0: 'DeepKernelCert.NS.dual319' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:34:0: 'DeepKernelCert.NS.dual381' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:35:0: 'DeepKernelCert.NS.dual506' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:36:0: 'DeepKernelCert.NS.dual494' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:37:0: 'DeepKernelCert.NS.dual254' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:38:0: 'DeepKernelCert.Meridian.braid511' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:39:0: 'DeepKernelCert.Meridian.braid495' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:40:0: 'DeepKernelCert.Meridian.braid383' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:41:0: 'DeepKernelCert.Meridian.braid510' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:42:0: 'DeepKernelCert.Meridian.braid382' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:43:0: 'DeepKernelCert.Meridian.braid351' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:44:0: 'DeepKernelCert.Meridian.braid367' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:45:0: 'DeepKernelCert.Meridian.braid319' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:46:0: 'DeepKernelCert.Meridian.braid381' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:47:0: 'DeepKernelCert.Meridian.braid506' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:48:0: 'DeepKernelCert.Meridian.braid494' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:49:0: 'DeepKernelCert.Meridian.braid254' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:50:0: 'DeepKernelCert.Line.degreeTwo' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:51:0: 'DeepKernelCert.Line.degreeFour' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:52:0: 'DeepKernelCert.NS.gram511' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:53:0: 'DeepKernelCert.NS.gram495' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:54:0: 'DeepKernelCert.NS.gram383' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:55:0: 'DeepKernelCert.NS.gram510' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:56:0: 'DeepKernelCert.NS.gram382' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:57:0: 'DeepKernelCert.NS.gram351' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:58:0: 'DeepKernelCert.NS.gram367' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:59:0: 'DeepKernelCert.NS.gram319' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:60:0: 'DeepKernelCert.NS.gram381' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:61:0: 'DeepKernelCert.NS.gram506' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:62:0: 'DeepKernelCert.NS.gram494' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:63:0: 'DeepKernelCert.NS.gram254' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:64:0: 'DeepKernelCert.NS.hermite511' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:65:0: 'DeepKernelCert.NS.hermite495' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:66:0: 'DeepKernelCert.NS.hermite383' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:67:0: 'DeepKernelCert.NS.hermite510' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:68:0: 'DeepKernelCert.NS.hermite382' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:69:0: 'DeepKernelCert.NS.hermite351' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:70:0: 'DeepKernelCert.NS.hermite367' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:71:0: 'DeepKernelCert.NS.hermite319' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:72:0: 'DeepKernelCert.NS.hermite381' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:73:0: 'DeepKernelCert.NS.hermite506' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:74:0: 'DeepKernelCert.NS.hermite494' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:75:0: 'DeepKernelCert.NS.hermite254' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:76:0: 'DeepKernelCert.NS.allMasks' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:77:0: 'DeepKernelCert.Meridian.conicIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:78:0: 'DeepKernelCert.Posted.lineEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:79:0: 'DeepKernelCert.Posted.curveAssignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:80:0: 'DeepKernelCert.Meridian.reduction254' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:81:0: 'DeepKernelCert.Meridian.reduction319' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:82:0: 'DeepKernelCert.Meridian.reduction351' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:83:0: 'DeepKernelCert.Meridian.reduction367' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:84:0: 'DeepKernelCert.Meridian.reduction381' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:85:0: 'DeepKernelCert.Meridian.reduction382' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:86:0: 'DeepKernelCert.Meridian.reduction383' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:87:0: 'DeepKernelCert.Meridian.reduction494' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:88:0: 'DeepKernelCert.Meridian.reduction495' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:89:0: 'DeepKernelCert.Meridian.reduction506' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:90:0: 'DeepKernelCert.Meridian.reduction510' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:91:0: 'DeepKernelCert.Meridian.reduction511' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:92:0: 'DeepKernelCert.Meridian.allPresentations' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:93:0: 'DeepKernelCert.Posted.orthogonalBlocks' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:94:0: 'DeepKernelCert.Posted.upperSupport' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:95:0: 'DeepKernelCert.Posted.lowerSupport' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:96:0: 'DeepKernelCert.Posted.coordinateRanks' does not depend on any axioms
+info: DeepKernelCert/AxiomCheck.lean:97:0: 'DeepKernelCert.Posted.characterFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:98:0: 'DeepKernelCert.Posted.selectedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:99:0: 'DeepKernelCert.Posted.lower424' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:100:0: 'DeepKernelCert.Posted.rank424' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:101:0: 'DeepKernelCert.Posted.lower426' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:102:0: 'DeepKernelCert.Posted.postedMinor' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:103:0: 'DeepKernelCert.NS.rawPart0' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:104:0: 'DeepKernelCert.NS.rawPart1' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:105:0: 'DeepKernelCert.NS.rawPart2' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:106:0: 'DeepKernelCert.NS.rawPart3' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:107:0: 'DeepKernelCert.Meridian.splittingPlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:108:0: 'DeepKernelCert.Meridian.signed511' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:109:0: 'DeepKernelCert.Meridian.signed495' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:110:0: 'DeepKernelCert.Meridian.signed383' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:111:0: 'DeepKernelCert.Meridian.signed510' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:112:0: 'DeepKernelCert.Meridian.signed382' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:113:0: 'DeepKernelCert.Meridian.signed351' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:114:0: 'DeepKernelCert.Meridian.signed367' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:115:0: 'DeepKernelCert.Meridian.signed319' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:116:0: 'DeepKernelCert.Meridian.signed381' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:117:0: 'DeepKernelCert.Meridian.signed506' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:118:0: 'DeepKernelCert.Meridian.signed494' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:119:0: 'DeepKernelCert.Meridian.signed254' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DeepKernelCert/AxiomCheck.lean:120:0: 'DeepKernelCert.Octic.obstructionI' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:121:0: 'DeepKernelCert.Octic.obstructionII' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:122:0: 'DeepKernelCert.Octic.obstructionIII' depends on axioms: [propext]
+info: DeepKernelCert/AxiomCheck.lean:123:0: 'DeepKernelCert.Octic.obstructionIV' depends on axioms: [propext]
+✔ [118/120] Built DeepKernelCert (336ms)
+Build completed successfully (120 jobs).
+exit=0 wall_seconds=1206.451229 max_child_RSS_KiB=4373108
++ lake env leanchecker DeepKernelCert.Action DeepKernelCert.ActionData DeepKernelCert.Annihilator DeepKernelCert.AxiomCheck DeepKernelCert.BinaryChecks DeepKernelCert.BinaryData DeepKernelCert.BinaryOps DeepKernelCert.Cohomology DeepKernelCert.Cohomology511 DeepKernelCert.CohomologyChecks DeepKernelCert.ConicRecords DeepKernelCert.Directory DeepKernelCert.DirectoryChecks DeepKernelCert.DualChecks DeepKernelCert.EquationData DeepKernelCert.FreeBraid DeepKernelCert.FreeBraidChecks DeepKernelCert.FullOps DeepKernelCert.Genus0Mod5Exhaustion DeepKernelCert.Gram DeepKernelCert.GramChecks DeepKernelCert.Hermite DeepKernelCert.HermiteSmall DeepKernelCert.IntegralNS12Masks DeepKernelCert.Isolation DeepKernelCert.LatticeData DeepKernelCert.LatticeOps DeepKernelCert.LineChecks DeepKernelCert.LineRecords DeepKernelCert.MainTheorems DeepKernelCert.Meridian254 DeepKernelCert.Meridian319 DeepKernelCert.Meridian351 DeepKernelCert.Meridian367 DeepKernelCert.Meridian381 DeepKernelCert.Meridian382 DeepKernelCert.Meridian383 DeepKernelCert.Meridian494 DeepKernelCert.Meridian495 DeepKernelCert.Meridian506 DeepKernelCert.Meridian510 DeepKernelCert.Meridian511 DeepKernelCert.MeridianOps DeepKernelCert.MeridianReduction DeepKernelCert.OrbitChecks DeepKernelCert.PicardRank426 DeepKernelCert.Planes DeepKernelCert.PostedMinor DeepKernelCert.RawData DeepKernelCert.RawOps DeepKernelCert.RawPart0 DeepKernelCert.RawPart1 DeepKernelCert.RawPart2 DeepKernelCert.RawPart3 DeepKernelCert.RecordData DeepKernelCert.SignedBraid DeepKernelCert.SignedChecks DeepKernelCert.UnrestrictedMod125 DeepKernelCert
+exit=0 wall_seconds=839.574222 max_child_RSS_KiB=5323480
++ lake env leanchecker DeepKernelCert.Action DeepKernelCert.ActionData DeepKernelCert.Annihilator DeepKernelCert.AxiomCheck DeepKernelCert.BinaryChecks DeepKernelCert.BinaryData DeepKernelCert.BinaryOps DeepKernelCert.Cohomology DeepKernelCert.Cohomology511 DeepKernelCert.CohomologyChecks DeepKernelCert.ConicRecords DeepKernelCert.Directory DeepKernelCert.DirectoryChecks DeepKernelCert.DualChecks DeepKernelCert.EquationData DeepKernelCert.FreeBraid DeepKernelCert.FreeBraidChecks DeepKernelCert.FullOps DeepKernelCert.Genus0Mod5Exhaustion DeepKernelCert.Gram DeepKernelCert.GramChecks DeepKernelCert.Hermite DeepKernelCert.HermiteSmall DeepKernelCert.IntegralNS12Masks DeepKernelCert.Isolation DeepKernelCert.LatticeData DeepKernelCert.LatticeOps DeepKernelCert.LineChecks DeepKernelCert.LineRecords DeepKernelCert.MainTheorems DeepKernelCert.Meridian254 DeepKernelCert.Meridian319 DeepKernelCert.Meridian351 DeepKernelCert.Meridian367 DeepKernelCert.Meridian381 DeepKernelCert.Meridian382 DeepKernelCert.Meridian383 DeepKernelCert.Meridian494 DeepKernelCert.Meridian495 DeepKernelCert.Meridian506 DeepKernelCert.Meridian510 DeepKernelCert.Meridian511 DeepKernelCert.MeridianOps DeepKernelCert.MeridianReduction DeepKernelCert.OrbitChecks DeepKernelCert.PicardRank426 DeepKernelCert.Planes DeepKernelCert.PostedMinor DeepKernelCert.RawData DeepKernelCert.RawOps DeepKernelCert.RawPart0 DeepKernelCert.RawPart1 DeepKernelCert.RawPart2 DeepKernelCert.RawPart3 DeepKernelCert.RecordData DeepKernelCert.SignedBraid DeepKernelCert.SignedChecks DeepKernelCert.UnrestrictedMod125 DeepKernelCert
+exit=0 wall_seconds=829.575598 max_child_RSS_KiB=5647492
++ lake env leanchecker DeepKernelCert.Action DeepKernelCert.ActionData DeepKernelCert.Annihilator DeepKernelCert.AxiomCheck DeepKernelCert.BinaryChecks DeepKernelCert.BinaryData DeepKernelCert.BinaryOps DeepKernelCert.Cohomology DeepKernelCert.Cohomology511 DeepKernelCert.CohomologyChecks DeepKernelCert.ConicRecords DeepKernelCert.Directory DeepKernelCert.DirectoryChecks DeepKernelCert.DualChecks DeepKernelCert.EquationData DeepKernelCert.FreeBraid DeepKernelCert.FreeBraidChecks DeepKernelCert.FullOps DeepKernelCert.Genus0Mod5Exhaustion DeepKernelCert.Gram DeepKernelCert.GramChecks DeepKernelCert.Hermite DeepKernelCert.HermiteSmall DeepKernelCert.IntegralNS12Masks DeepKernelCert.Isolation DeepKernelCert.LatticeData DeepKernelCert.LatticeOps DeepKernelCert.LineChecks DeepKernelCert.LineRecords DeepKernelCert.MainTheorems DeepKernelCert.Meridian254 DeepKernelCert.Meridian319 DeepKernelCert.Meridian351 DeepKernelCert.Meridian367 DeepKernelCert.Meridian381 DeepKernelCert.Meridian382 DeepKernelCert.Meridian383 DeepKernelCert.Meridian494 DeepKernelCert.Meridian495 DeepKernelCert.Meridian506 DeepKernelCert.Meridian510 DeepKernelCert.Meridian511 DeepKernelCert.MeridianOps DeepKernelCert.MeridianReduction DeepKernelCert.OrbitChecks DeepKernelCert.PicardRank426 DeepKernelCert.Planes DeepKernelCert.PostedMinor DeepKernelCert.RawData DeepKernelCert.RawOps DeepKernelCert.RawPart0 DeepKernelCert.RawPart1 DeepKernelCert.RawPart2 DeepKernelCert.RawPart3 DeepKernelCert.RecordData DeepKernelCert.SignedBraid DeepKernelCert.SignedChecks DeepKernelCert.UnrestrictedMod125 DeepKernelCert
+exit=0 wall_seconds=807.821164 max_child_RSS_KiB=5526672
++ sh -c lake env lean DeepKernelCert/AxiomCheck.lean > ../../evidence/axiom_report.txt
+exit=0 wall_seconds=0.745339 max_child_RSS_KiB=468112

@@ -1,0 +1,337 @@
+MagicSquaresMathlib | https://github.com/VladimirMynka/magic-squares-lean
+lean-toolchain, lakefile.toml and lake-manifest.json
+leanprover/lean4:v4.36.0
+name = "magic-squares-mathlib"
+defaultTargets = ["MagicSquaresMathlib"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MagicSquaresMathlib"
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/mathlib4.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "name": "mathlib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v4.36.0",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v4.36.0",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "«magic-squares-mathlib»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
+
+Mathlib checkout HEAD
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SHA256 of sorted checksum records, then individual files
+ee2754d1a8cccabf3800ee22101f4d4edfce189f5ec7f83a8784b8f18480926d  -
+2d8b931e1256afc52f30f52a67f70f656a769945c393ead63d7a0d7edd8ad37e  MagicSquaresMathlib.lean
+1c4b42fcec2ff35d82ca6f55afcc963cc34cdd973fd4878cb43d4088e79e9f42  MagicSquaresMathlib/AbcdgReciprocity.lean
+695ac8a196b8ae9580db924a7f4edc233242a2d6f02a58ff620d1ffd78aa47ea  MagicSquaresMathlib/AxiomCheck.lean
+8e2c68fc461cecd9eb1461ea62073ecf4a82e5fab90b84a7d8e70c9cab7dbdbd  MagicSquaresMathlib/FiveOfNineRationality.lean
+48277a073236b26633d8743e1d8f985f70c68d694e5babca724be5d2e3539114  MagicSquaresMathlib/Genus7DescentQ.lean
+b33bbaa0c5a3ba01d923e2aca270fb3a4b3e59f81fe47ab3f463145ae3a35bbf  MagicSquaresMathlib/Hilbert.lean
+2fba9ef998dfc3cd8136d6dd165cf1e64bf5b5383322159891e4d650e4648c54  MagicSquaresMathlib/IntegerDescent.lean
+bf11527e5fafd79486c75fe6c3c67e1798b7c53681a79bcdf74dd6019e43247d  MagicSquaresMathlib/Orbit1.lean
+6f4afee1ab9e302dc954fdd38f6895de5c345d137fb333c0a4f8b23dc8fbdc0b  MagicSquaresMathlib/Orbit10.lean
+f037411c59ddf000f90c5b263f99e3bdf6cb46a2ff76f96a061c16727c70f579  MagicSquaresMathlib/Orbit11.lean
+326f0670d0cf2c91db54df664dfec9d2620e5bd570a87f7730742ae95e3b5f0e  MagicSquaresMathlib/Orbit12.lean
+98ce46e76c9583fa204188af626929eb9f0356ff8f6748617ebc5a31b7af90b6  MagicSquaresMathlib/Orbit13.lean
+cb598da2b750f90a1615c9fe1ae6c06687f959e9d91b27d42e2de9298758fcd5  MagicSquaresMathlib/Orbit14.lean
+6307e99d2a68efedbfc204e4b93ef384c7892d7b1157f4b022d52ca7e3389938  MagicSquaresMathlib/Orbit15.lean
+239547c21796ee6fea5bf5badca1dc6d75a5a68c7ab32227adb57dfdb2e30dfb  MagicSquaresMathlib/Orbit16.lean
+06ecdc2bee35245d7b0b765554f4780af33c7fae005096ae647462216dccb837  MagicSquaresMathlib/Orbit17.lean
+2f36936c3b955252be980fc2333b8443a5d28ac1c4edad1c66e4354b4c5fc112  MagicSquaresMathlib/Orbit18.lean
+ed72cea7faca90b3b6c27bb554d5f5eea3e39de05f291dc6773f817b981a2e39  MagicSquaresMathlib/Orbit19.lean
+c7b5d4ca7efe2ef4be36392c7424095e2065f49a1d8a154a1d0f01f9b58ff13f  MagicSquaresMathlib/Orbit2.lean
+3c0445803139e50c6889fdf73b757529779354323624ae4db62be1a58923cf70  MagicSquaresMathlib/Orbit20.lean
+7a21f0eb3c08a74712aef6e840dfe6227a4f24bd64e0ae71ced464f1c7032fc3  MagicSquaresMathlib/Orbit21.lean
+14b03b801ab622e35ec2c7ebf50971f812f7433613032e020f0238fcc8a28372  MagicSquaresMathlib/Orbit22.lean
+f9b40b4642f1d9bea60eee371ae4118d75d35f72e4ec51965a4140e99657fb30  MagicSquaresMathlib/Orbit23.lean
+27ae76df4a1505f86932cdff5262d3fab28c2739038d0825f1ce7ccd6f87b38a  MagicSquaresMathlib/Orbit4.lean
+94309b8f743edc41d17185cc06d6bfb8fa2ce8eb7572d1e3f1b8393d9b908214  MagicSquaresMathlib/Orbit5.lean
+25c3fd4690b0cbb5940a72ec4b23972e15d67a574f1b27cb48159f67d9e5f96f  MagicSquaresMathlib/Orbit6.lean
+fb1945579e2a34af906e40fceedf04687189101a85a76d7b014941fd608c7733  MagicSquaresMathlib/Orbit7.lean
+e58b4f44fe8e7a71252e9035dff2e1a3f4e28191fc460fa4a224e8a291a54282  MagicSquaresMathlib/Orbit8.lean
+2f280b6eac003d57b8bd8fd8d217407b33bd7d6f33aacf853b2b13677299c394  MagicSquaresMathlib/Orbit9.lean
+0405d395e274aa9751eaaaefdb8d558ab2a9ce29e9419cc97c6ae83e4c8a83c7  MagicSquaresMathlib/OrbitTools.lean
+9daa107347ef823dcb631568d8c398483e1072c13d4f045a13fd4a15b857a1e6  MagicSquaresMathlib/ProjectiveReduction.lean
+486df9231714003cf0463067b8869fbb14b56ca0477f5cfdc1fa68bfa1185dc7  lake-manifest.json
+21ed1a75e39eb0da9eb1b798d2212f56199235923a7ea22cb04f9442ec225a31  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+Existing local build, read-only audit. LEAN_PATH includes local and dependency .lake/build/lib/lean directories.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ LEAN_NUM_THREADS=1 lean MagicSquaresMathlib/AxiomCheck.lean
+'MagicSquaresMathlib.Abcdg.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.grid_of_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.witness23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.norm_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.yellow_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.base_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.odd_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.three_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.two_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.real_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.dyadic_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Abcdg.symbol_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.genus7_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Hilbert.pair_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Hilbert.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Hilbert.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Descent.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit1.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit10.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit11.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit12.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit13.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit14.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit15.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit16.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit17.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit18.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit19.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit2.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit20.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit21.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit22.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit23.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit4.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit5.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit6.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit7.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit8.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.Orbit9.chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.grid_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.OnGrid.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.primitive_scaling_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.projective_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.primitive_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.squarefree_integral_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.reduction_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.coprime_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicSquaresMathlib.integral_marked_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+All 34 source and configuration files match Git blob IDs in lean/magic-squares-mathlib at umbrella commit 5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2, tree 2d4f3edcbfd11f06aef1c85e56f47d96579bea95
+183 distinct audited declarations. All 183 depend on exactly [propext, Classical.choice, Quot.sound].

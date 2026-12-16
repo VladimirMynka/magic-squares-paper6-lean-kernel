@@ -41,7 +41,7 @@ cmp .lake/audit.txt ../../evidence/axiom_report.txt
 
 ## External Mathlib bridge
 
-[MagicSquaresMathlib at umbrella commit 5bdf5da](https://github.com/VladimirMynka/magic-squares-lean/tree/5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2/lean/magic-squares-mathlib) pins Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Its multi-gigabyte precompiled cache exceeds the scope of this lightweight CI replay. The 183 audited bridge theorems are external to the TCB-0 target.
+[MagicSquaresMathlib at umbrella commit 5bdf5da](https://github.com/VladimirMynka/magic-squares-lean/tree/5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2/lean/magic-squares-mathlib) pins Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The 183 audited bridge theorems are external to the `certxiv.json` TCB-0 target, and are independently verified by the parallel `verify-mathlib` job in [`.github/workflows/verify.yml`](.github/workflows/verify.yml) (which checks out the pinned umbrella commit, verifies the source tree SHA-256 digest `ee2754d1a8cccabf3800ee22101f4d4edfce189f5ec7f83a8784b8f18480926d`, fetches the Mathlib v4.36.0 cache with `lake exe cache get`, runs `lake build`, and diffs all 183 outputs of `MagicSquaresMathlib/AxiomCheck.lean` byte-for-byte against [`evidence/mathlib_axiom_report.txt`](evidence/mathlib_axiom_report.txt)).
 
 | Audited results | Modules in MagicSquaresMathlib |
 | --- | --- |
@@ -50,4 +50,4 @@ cmp .lake/audit.txt ../../evidence/axiom_report.txt
 | Common grid results and 22 charts (157) | OrbitTools, Orbit1–23 excluding Orbit3 |
 | Genus-seven descent (2) | IntegerDescent, Genus7DescentQ |
 
-[Companion evidence](evidence/mathlib_companion_summary.txt) includes the manifest, source hashes and a read-only query on an existing build. The count is the number of distinct audited declarations. Supporting lemmas can enter transitively. The source hashes identify inputs and do not authenticate compiled modules. To repeat independently in the pinned umbrella package, run `lake build` and then `lake env lean MagicSquaresMathlib/AxiomCheck.lean`.
+[Companion evidence](evidence/mathlib_companion_summary.txt) includes the manifest, source hashes and a read-only query on an existing build; [Mathlib axiom report](evidence/mathlib_axiom_report.txt) stores the exact 183-line stdout of `MagicSquaresMathlib/AxiomCheck.lean` checked in CI. The count is the number of distinct audited declarations. Supporting lemmas can enter transitively. To repeat independently in the pinned umbrella package, run `lake exe cache get && lake build && lake env lean MagicSquaresMathlib/AxiomCheck.lean`.

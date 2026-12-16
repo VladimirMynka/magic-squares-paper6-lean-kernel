@@ -48,3 +48,48 @@ jobs:
           lake env lean DeepKernelCert/AxiomCheck.lean > .lake/axiom_check_ci.txt
           diff -u ../../evidence/axiom_report.txt .lake/axiom_check_ci.txt
           ! grep -E '(sorryAx|ofReduceBool|ofTrustCompiler)' .lake/axiom_check_ci.txt
+
+  verify-mathlib:
+    name: Mathlib v4.36.0 Companion Build & Axiom Audit (MagicSquaresMathlib, 183 theorems)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Paper 6 focused repository
+        uses: actions/checkout@v4
+        with:
+          path: paper6
+
+      - name: Checkout pinned MagicSquaresMathlib from umbrella repository
+        uses: actions/checkout@v4
+        with:
+          repository: VladimirMynka/magic-squares-lean
+          ref: 5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2
+          path: umbrella
+
+      - name: Verify MagicSquaresMathlib source tree digest
+        working-directory: umbrella/lean/magic-squares-mathlib
+        run: |
+          digest=$(git ls-files '*.lean' lakefile.toml lean-toolchain lake-manifest.json \
+            | LC_ALL=C sort | xargs sha256sum | sha256sum | awk '{print $1}')
+          echo "Observed digest: $digest"
+          test "$digest" = "ee2754d1a8cccabf3800ee22101f4d4edfce189f5ec7f83a8784b8f18480926d"
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Mathlib v4.36.0 cache and build MagicSquaresMathlib
+        working-directory: umbrella/lean/magic-squares-mathlib
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Audit all 183 Mathlib axioms (byte-identical to evidence/mathlib_axiom_report.txt)
+        working-directory: umbrella/lean/magic-squares-mathlib
+        run: |
+          lake env lean MagicSquaresMathlib/AxiomCheck.lean > .lake/mathlib_axiom_check_ci.txt
+          diff -u ../../../paper6/evidence/mathlib_axiom_report.txt .lake/mathlib_axiom_check_ci.txt
+          test "$(wc -l < .lake/mathlib_axiom_check_ci.txt)" -eq 183
+          ! grep -E '(sorryAx|ofReduceBool|ofTrustCompiler)' .lake/mathlib_axiom_check_ci.txt

@@ -1,0 +1,692 @@
+MagicSquaresMathlib | source excerpts, separate from the pure target
+https://github.com/VladimirMynka/magic-squares-lean/tree/5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2/lean/magic-squares-mathlib
+Lean 4.36.0, Mathlib v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Source SHA256 ee2754d1a8cccabf3800ee22101f4d4edfce189f5ec7f83a8784b8f18480926d
+Digest recipe in .github/workflows/verify.yml (sorted relative source checksums).
+Historical verify-mathlib SUCCESS at focused commit 636526cbf340b8104e61daf9be7c1074d93ccd7a
+https://github.com/VladimirMynka/magic-squares-paper6-lean-kernel/actions/runs/49730013196/job/153193633541
+Source digest, cache get, lake build and byte comparison of AxiomCheck stdout
+against evidence/mathlib_axiom_report.txt passed, 183 names, all depending on
+[propext, Classical.choice, Quot.sound]. This job is outside certxiv.json.
+Headings identify files. Signatures end before the proof assignment.
+Each OrbitN uses its own namespace and functions. IntegerDescent is complete.
+
+--- ProjectiveReduction.lean ---
+theorem reduction {S : Set (Fin 9)} {z : Fin 9 → ℤ} (hz : Point S z)
+    (hp : Primitive z) (m : ℕ) (hm : 1 < m) :
+    Point S (fun i => Int.castRingHom (ZMod m) (z i))
+theorem primitive_scaling_counterexample :
+    ∃ x : Fin 9 → ℚ, Point {0,8} x ∧
+      ¬ ∃ z : Fin 9 → ℤ, Primitive z ∧ Equivalent x (fun i => ↑(z i)) ∧
+        ∀ i ∈ ({0,8} : Set (Fin 9)), IsSquare (z i)
+theorem projective_clear {n : ℕ} (x : Fin n → ℚ) (hx : ∃ i, x i ≠ 0) :
+    ∃ z : Fin n → ℤ, Primitive z ∧ ∃ c : ℚ, c ≠ 0 ∧ ∀ i, (z i : ℚ) = c * x i
+theorem primitive_roots {n : ℕ} (r : Fin n → ℚ) (hr : ∃ i, r i ≠ 0) :
+    ∃ z : Fin n → ℤ, Primitive z ∧ ∃ c : ℚ, c ≠ 0 ∧
+      ∀ i, (z i : ℚ) = c * r i ∧ (z i : ℚ)^2 = c^2 * (r i)^2
+theorem squarefree_integral_representative {S : Set (Fin 9)} {x : Fin 9 → ℚ}
+    (hx : Point S x) :
+    ∃ z : Fin 9 → ℤ, SquareEquivalent x (fun i => ↑(z i)) ∧ Point S z ∧
+      Squarefree (gcd9 z) ∧ ∀ i, IsSquare (x i) ↔ IsSquare (z i)
+theorem reduction_squarefree {S : Set (Fin 9)} {z : Fin 9 → ℤ} (hz : Point S z)
+    (hf : Squarefree (gcd9 z)) {p : ℕ} (hp : p.Prime) :
+    ((∃ i, (z i : ZMod p) ≠ 0) ∨ ((p : ℤ) ∣ gcd9 z ∧ ¬ (p : ℤ)^2 ∣ gcd9 z)) ∧
+    ∀ i ∈ S, (p : ℤ) ∣ z i → (p : ℤ)^2 ∣ z i
+theorem coprime_marked {S : Set (Fin 9)} {x : Fin 9 → ℚ} (h : Point S x)
+    (hn : ∃ i ∈ S, x i ≠ 0) :
+    ∃ r : Fin 9 → ℤ, Primitive r ∧ (∀ i ∉ S, r i = 0) ∧
+      ∃ c : ℚ, c ≠ 0 ∧ ∀ i ∈ S, (r i : ℚ)^2 = c^2 * x i
+theorem integral_marked_roots {S : Set (Fin 9)} {x : Fin 9 → ℚ} (h : Point S x)
+    (u : Fin 9 → ℚ) (hu : ∀ i ∈ S, u i ^ 2 = x i) :
+    ∃ z : Fin 9 → ℤ, Point S z ∧ Squarefree (gcd9 z) ∧
+      ∃ c : ℚ, c ≠ 0 ∧ (∀ i, (z i : ℚ) = c^2 * x i) ∧
+        ∀ i ∈ S, ∃ r : ℤ, (r : ℚ) = c * u i ∧ r^2 = z i
+
+--- AbcdgReciprocity.lean ---
+theorem fiber (r s a P Q : ℚ) :
+    equations a (r*P-s*Q) (s*P+r*Q) (r*P+s*Q) (r*Q-s*P) ↔ conic r s a P Q
+theorem grid_of_equations {a b c d g : ℚ} (h : equations a b c d g) :
+    ∃ x : Fin 9 → ℚ, Magic x (a^2+b^2+c^2) ∧ x 0 = a^2 ∧ x 1 = b^2 ∧
+      x 2 = c^2 ∧ x 3 = d^2 ∧ x 6 = g^2
+theorem witness23 :
+    alpha (3 : ℚ) 4 = 23 ∧ conic 3 4 (-24805 : ℚ) 4999 4501 ∧
+    equations (-24805 : ℚ) (-3007) 33499 33001 (-6493) ∧
+    Point {0,1,2,3,6} witness ∧ PositiveDistinct witness
+theorem norm_even {p : ℕ} [Fact p.Prime] {D : ℤ} (h : legendreSym p D = -1)
+    (x y : ℤ) : Even (padicValInt p (x^2-D*y^2))
+theorem yellow_even {p : ℕ} [Fact p.Prime] (hp : p % 4 = 3)
+    {a b c d g : ℤ} (h : equations a b c d g) :
+    Even (padicValInt p (b^2+c^2)) ∧ Even (padicValInt p (d^2+g^2))
+theorem base_even {p : ℕ} [Fact p.Prime] (hp : p % 8 = 3 ∨ p % 8 = 5)
+    (r s : ℤ) : Even (padicValInt p (alpha r s))
+theorem odd_obstruction {p : ℕ} [Fact p.Prime] (hp : (3 : ZMod p) ≠ 0)
+    {r s a P Q : ZMod p} (h : conic r s a P Q) (ha : alpha r s = 0)
+    (hs : s ≠ 0) (hq : Q ≠ 0) : legendreSym p 3 = 1
+theorem three_units : ∀ r s : ZMod 3, (r ≠ 0 ∨ s ≠ 0) →
+    alpha r s ≠ 0 ∧ alpha s r ≠ 0
+theorem two_obstruction : ∀ a P Q : ZMod 8,
+    a^2 = 6*P^2 + 7*Q^2 → 4*a = 0 ∧ 4*P = 0 ∧ 4*Q = 0
+theorem real_place (r s : ℚ) (h : r ≠ 0 ∨ s ≠ 0) :
+    0 < alpha r s ∨ 0 < alpha s r
+theorem reciprocity (r s : ℚ) (ha : alpha r s ≠ 0) (hb : alpha s r ≠ 0) :
+    ∃ a b : List Factor,
+      ((a.map value).prod : ℚ) = alpha r s * ((alpha r s).den : ℚ)^2 ∧
+      ((b.map value).prod : ℚ) = alpha s r * ((alpha s r).den : ℚ)^2 ∧
+      ∀ S : Finset ℕ, 0 ∈ S → 2 ∈ S → 3 ∈ S → covers S a → covers S b →
+        ∏ v ∈ S, symbol v a b = 1
+theorem dyadic_fiber {r s a P Q : ZMod 8} (hr : r^2 = 4) (hs : s^2 = 1)
+    (h : conic r s a P Q) : 4*a = 0 ∧ 4*P = 0 ∧ 4*Q = 0
+theorem symbol_three {r s : ℤ} (h : (r : ZMod 3) ≠ 0 ∨ (s : ZMod 3) ≠ 0)
+    {a b : List Factor} (ha : (a.map value).prod = alpha r s)
+    (hb : (b.map value).prod = alpha s r) : symbol 3 a b = 1
+
+--- Hilbert.lean ---
+theorem pair_product {s : Finset ℕ} (h0 : 0 ∈ s) (h2 : 2 ∈ s)
+    (x y : Factor) (hx : place x ∈ s) (hy : place y ∈ s) :
+    ∏ v ∈ s, pair v x y = 1
+theorem product_formula {s : Finset ℕ} (h0 : 0 ∈ s) (h2 : 2 ∈ s)
+    (a b : List Factor) (ha : covers s a) (hb : covers s b) :
+    ∏ v ∈ s, symbol v a b = 1
+theorem factors (z : ℤ) (hz : z ≠ 0) : ∃ l : List Factor, (l.map value).prod = z
+
+--- OrbitTools.lean ---
+theorem grid_magic (e x y : ℚ) : Magic (grid e x y) (3*e)
+theorem OnGrid.point {S : Set (Fin 9)} {x : Fin 9 → ℚ} (h : OnGrid S x)
+    (hn : ∃ i, x i ≠ 0) : Point S x
+theorem ray {S : Set (Fin 9)} {f : ℚ → ℚ → Fin 9 → ℚ}
+    (valid : ∀ t h, OnGrid S (f t h)) (k h : ℚ) (i j : Fin 9)
+    (a b c d e g : ℚ)
+    (pos : 0 ≤ a ∧ 0 ≤ b ∧ 0 < c ∧ 0 ≤ d ∧ 0 ≤ e ∧ 0 < g ∧
+      0 ≤ a*e-b*d ∧ 0 ≤ a*g-c*d ∧ 0 < b*g-c*e)
+    (hi : ∀ t, f (t+k) h i = (a*t^2+b*t+c)^2)
+    (hj : ∀ t, f (t+k) h j = (d*t^2+e*t+g)^2) : Many S f
+
+--- OrbitN.lean, grouped by identical signature. N lists every applicable file ---
+
+N = 1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+theorem valid (t h : ℚ) : OnGrid mask (family t h)
+
+N = 1,2,4,7,9,11,12
+theorem positive : Point mask (family 1 1) ∧ PositiveDistinct (family 1 1)
+
+N = 1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+theorem infinite : Many mask family
+
+N = 1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+theorem recover (t h : ℚ) (u : L1 t h ≠ 0) (v : L2 t h ≠ 0) :
+    H1 t h / L1 t h = t ∧ H2 t h / L2 t h = h
+
+N = 1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+theorem chart : L1 (-3) (-3) ≠ 0 ∧ L2 (-3) (-3) ≠ 0
+
+N = 1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+theorem chart_point (t h : ℚ) (u : L1 t h ≠ 0) : Point mask (family t h)
+
+N = 1
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 3 = r3 t h * r3 t h ∧
+    family t h 4 = r4 t h * r4 t h
+
+N = 2
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 3 = r3 t h * r3 t h ∧
+    family t h 5 = r4 t h * r4 t h
+
+N = 4
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 3 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 5,6,8,13,23
+theorem positive : Point mask (family 2 1) ∧ PositiveDistinct (family 2 1)
+
+N = 5
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 3 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 6
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 4 = r3 t h * r3 t h ∧
+    family t h 6 = r4 t h * r4 t h
+
+N = 7
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 4 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 8
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 9
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 2 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 10,16,17,20,21
+theorem positive : Point mask (family 1 2) ∧ PositiveDistinct (family 1 2)
+
+N = 10
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 3 = r2 t h * r2 t h ∧
+    family t h 4 = r3 t h * r3 t h ∧
+    family t h 5 = r4 t h * r4 t h
+
+N = 11
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 3 = r2 t h * r2 t h ∧
+    family t h 4 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 12
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 3 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 13
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 3 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 14,18
+theorem positive : Point mask (family 3 2) ∧ PositiveDistinct (family 3 2)
+
+N = 14
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 6 = r4 t h * r4 t h
+
+N = 15
+theorem positive : Point mask (family 2 2) ∧ PositiveDistinct (family 2 2)
+
+N = 15
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 16
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 17
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 18
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 19
+theorem positive : Point mask (family 14 4) ∧ PositiveDistinct (family 14 4)
+
+N = 19
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 7 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 20
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 5 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+N = 21
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 1 = r1 t h * r1 t h ∧
+    family t h 5 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 22
+theorem positive : Point mask (family 50 1) ∧ PositiveDistinct (family 50 1)
+
+N = 22
+theorem marked (t h : ℚ) :
+    family t h 0 = r0 t h * r0 t h ∧
+    family t h 2 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 6 = r3 t h * r3 t h ∧
+    family t h 8 = r4 t h * r4 t h
+
+N = 23
+theorem marked (t h : ℚ) :
+    family t h 1 = r0 t h * r0 t h ∧
+    family t h 3 = r1 t h * r1 t h ∧
+    family t h 4 = r2 t h * r2 t h ∧
+    family t h 5 = r3 t h * r3 t h ∧
+    family t h 7 = r4 t h * r4 t h
+
+--- Genus7DescentQ.lean ---
+module
+public import MagicSquaresMathlib.ProjectiveReduction
+import MagicSquaresMathlib.IntegerDescent
+
+public section
+namespace MagicSquaresMathlib
+
+/-- `H_hom(u, v) = v¹⁶ · H(u / v)`. -/
+def genus7H (u v : ℚ) : ℚ :=
+  409*u^16 + 2800*u^15*v + 6696*u^14*v^2 + 9648*u^13*v^3 + 24700*u^12*v^4
+  + 29552*u^11*v^5 - 6120*u^10*v^6 + 22704*u^9*v^7 + 53334*u^8*v^8 - 22704*u^7*v^9
+  - 6120*u^6*v^10 - 29552*u^5*v^11 + 24700*u^4*v^12 - 9648*u^3*v^13 + 6696*u^2*v^14
+  - 2800*u*v^15 + 409*v^16
+
+/-- The projective base is nonzero. The ordinate has weight eight. -/
+theorem genus7_empty (u v w : ℚ) (h : u ≠ 0 ∨ v ≠ 0) (hw : w^2 = genus7H u v) : False
+
+--- IntegerDescent.lean ---
+module
+/- Integer descent excerpted from SixOfNineCert/Genus7Empty.lean. -/
+namespace MagicSquaresMathlib.Descent
+/-- `H_hom(u, v) = v¹⁶ · H(u / v)`. -/
+@[expose] public def Hhom (u v : Int) : Int :=
+  409*u^16 + 2800*u^15*v + 6696*u^14*v^2 + 9648*u^13*v^3 + 24700*u^12*v^4
+  + 29552*u^11*v^5 - 6120*u^10*v^6 + 22704*u^9*v^7 + 53334*u^8*v^8 - 22704*u^7*v^9
+  - 6120*u^6*v^10 - 29552*u^5*v^11 + 24700*u^4*v^12 - 9648*u^3*v^13 + 6696*u^2*v^14
+  - 2800*u*v^15 + 409*v^16
+
+/-- The quartic `Q(X) = 25X⁴ - 168X³ + 568X² - 32X + 16`, homogenised as `Q(X/Z)·Z⁴`. -/
+def Qhom (X Z : Int) : Int := 25*X^4 - 168*X^3*Z + 568*X^2*Z^2 - 32*X*Z^3 + 16*Z^4
+
+/-! ### The `ABDEFH` parametrisation and the section -/
+
+def Cq (u v : Int) : Int := u^2 + v^2
+def Rq (u v : Int) : Int := u^2 + 2*u*v - v^2
+def Lq (u v : Int) : Int := u^2 - 2*u*v - v^2
+/-- `H` is the pull-back of the quartic `Q` along `X = (R/C)²`. -/
+theorem Hhom_eq_pullback (u v : Int) :
+    Hhom u v = Qhom (Rq u v ^ 2) (Cq u v ^ 2) := by
+  unfold Hhom Qhom Rq Cq; grind
+def AbdefhjGenus7HasRationalPoint : Prop :=
+  ∃ u v w : Int, (u ≠ 0 ∨ v ≠ 0) ∧ w * w = Hhom u v
+
+def AbdefhjGenus7RationalPointsClassified : Prop :=
+  ¬ AbdefhjGenus7HasRationalPoint
+namespace P1
+
+def A (r c : Int) := 5 * r^4 + 12 * r^2 * c^2 + 4 * c^4
+def N (r c : Int) := r * c * (3 * r^2 - 2 * c^2)
+
+theorem norm_identity (r c : Int) :
+    Qhom (r^2) (c^2) = A r c ^ 2 - 32 * N r c ^ 2 := by
+  unfold A N Qhom
+  grind
+
+theorem cancel {d a b : Int} (h : d.gcd a = 1) (k : d ∣ a * b) : d ∣ b := by
+  have := Int.dvd_gcd_mul_iff_dvd_mul.mpr k
+  simpa [h] using this
+
+theorem odd_coprime {x : Int} (hx : x % 2 = 1) : x.gcd 2 = 1 := by
+  have h : x = 1 + x / 2 * 2 := by omega
+  conv => lhs; lhs; rw [h]
+  simp
+
+theorem subcoprime {d x y : Int} (hd : d ∣ x) (h : x.gcd y = 1) :
+    d.gcd y = 1 :=
+  Nat.eq_one_of_dvd_one (h ▸ Int.gcd_dvd_gcd_of_dvd_left y hd)
+
+/-- Every common divisor of A and N divides 5 on the primitive odd locus. -/
+theorem common_divisor {r c g : Int} (hrc : r.gcd c = 1) (ho : A r c % 2 = 1)
+    (ha : g ∣ A r c) (hn : g ∣ N r c) : g ∣ 5 := by
+  have hg2 := subcoprime ha (odd_coprime ho)
+  have hgr : g.gcd r = 1 := by
+    apply Int.gcd_eq_one_iff.mpr
+    intro d hd dr
+    have dd := Int.dvd_trans hd ha
+    have h4 : d ∣ 4 * c^4 := by
+      have eq : 4 * c^4 = A r c - r * (5*r^3 + 12*r*c^2) := by unfold A; grind
+      rw [eq]
+      exact Int.dvd_sub dd (Int.dvd_mul_of_dvd_left dr)
+    have hc : d ∣ c^4 :=
+      cancel (Int.gcd_pow_right_of_gcd_eq_one (k := 2) (subcoprime hd hg2)) h4
+    have h := Int.dvd_coe_gcd dr hc
+    simpa [Int.gcd_pow_right_of_gcd_eq_one (k := 4) hrc] using h
+  have h32 : g ∣ 32 * (r^5 * c) := by
+    have eq : 32 * (r^5 * c) = A r c * (r*c) + N r c * (9*r^2 + 2*c^2) := by
+      unfold A N
+      grind
+    rw [eq]
+    exact Int.dvd_add (Int.dvd_mul_of_dvd_left ha) (Int.dvd_mul_of_dvd_left hn)
+  have h5 : g ∣ r^5 * c :=
+    cancel (Int.gcd_pow_right_of_gcd_eq_one (k := 5) hg2) h32
+  have hc : g ∣ c := cancel (Int.gcd_pow_right_of_gcd_eq_one hgr) h5
+  have hr : g ∣ r^4 * 5 := by
+    have eq : r^4 * 5 = A r c - c * (12*r^2*c + 4*c^3) := by unfold A; grind
+    rw [eq]
+    exact Int.dvd_sub ha (Int.dvd_mul_of_dvd_left hc)
+  exact cancel (Int.gcd_pow_right_of_gcd_eq_one hgr) hr
+
+theorem square_factor {x y z : Int} (hx : 0 ≤ x) (h : x.gcd y = 1)
+    (he : x * y = z^2) : ∃ s : Int, x = s^2 := by
+  refine ⟨↑(x.gcd z), ?_⟩
+  have hh : (x^2).gcd (z^2) = x.natAbs := by
+    rw [← he, show x^2 = x * x by grind, Int.gcd_mul_left, h, Nat.mul_one]
+  rw [Int.pow_gcd_pow] at hh
+  rw [← Int.natCast_pow, hh, Int.natAbs_of_nonneg hx]
+
+theorem split_square {D e z : Int} (hD : 0 < D) (he : 0 ≤ e)
+    (h : D * e = z^2) :
+    ∃ g s t : Int, 0 < g ∧ g ∣ z ∧ D = g * s^2 ∧ e = g * t^2 := by
+  let g : Int := D.gcd e
+  have gp : 0 < g := by
+    have := Int.gcd_pos_of_ne_zero_left e (show D ≠ 0 by omega)
+    unfold g
+    omega
+  have hd : g * (D/g) = D := Int.mul_ediv_cancel' (Int.gcd_dvd_left _ _)
+  have hf : g * (e/g) = e := Int.mul_ediv_cancel' (Int.gcd_dvd_right _ _)
+  have hz : g ∣ z := by
+    apply (Int.pow_dvd_pow_iff (n := 2) (by decide)).mp
+    rw [← h, ← hd, ← hf]
+    exact ⟨D/g * (e/g), by grind⟩
+  have gz := Int.mul_ediv_cancel' hz
+  have prod : D/g * (e/g) = (z/g)^2 := by
+    apply Int.eq_of_mul_eq_mul_left (Int.pow_ne_zero (m := 2) (show g ≠ 0 by omega))
+    calc
+      _ = g * (D/g) * (g * (e/g)) := by grind
+      _ = (g * (z/g))^2 := by rw [hd, hf, gz, h]
+      _ = _ := by grind
+  have co : (D/g).gcd (e/g) = 1 :=
+    Int.gcd_ediv_gcd_ediv_gcd_of_ne_zero_left (by omega)
+  obtain ⟨s, hs⟩ := square_factor (Int.ediv_nonneg (by omega) (by omega)) co prod
+  rw [Int.gcd_comm] at co
+  rw [Int.mul_comm] at prod
+  obtain ⟨t, ht⟩ := square_factor (Int.ediv_nonneg he (by omega)) co prod
+  exact ⟨g, s, t, gp, hz, by rw [← hs, hd], by rw [← ht, hf]⟩
+
+theorem split_norm {a z w : Int} (hp : 0 < a) (ho : a % 2 = 1)
+    (hw : w^2 = a^2 - 32*z^2) :
+    ∃ D e : Int, 0 < D ∧ 0 ≤ e ∧ a = D + 8*e ∧ D*e = z^2 := by
+  have hw2 : w % 2 = 1 := by
+    have hm := congrArg (fun x : Int => x % 2) hw
+    change w^2 % 2 = (a^2 - 32*z^2) % 2 at hm
+    rw [show w^2 = w*w by grind, Int.mul_emod, Int.sub_emod,
+        show a^2 = a*a by grind, Int.mul_emod a, ho, Int.mul_emod 32] at hm
+    by_cases h : w % 2 = 0
+    · rw [h] at hm
+      simp at hm
+    · omega
+  have choice : ∃ D : Int, D % 2 = 1 ∧ (2*D = a+w ∨ 2*D = a-w) := by
+    by_cases h : (a+w) % 4 = 2
+    · exact ⟨(a+w)/2, by omega, Or.inl (by omega)⟩
+    · exact ⟨(a-w)/2, by omega, Or.inr (by omega)⟩
+  obtain ⟨D, odd, eq⟩ := choice
+  have prod : D * (a-D) = 8*z^2 := by rcases eq with h|h <;> grind
+  have hd : 8 ∣ a-D := by
+    have co : D.gcd 8 = 1 := Int.gcd_pow_right_of_gcd_eq_one (k := 3) (odd_coprime odd)
+    rw [Int.gcd_comm] at co
+    exact cancel co (by rw [prod]; exact Int.dvd_mul_right _ _)
+  obtain ⟨e, he⟩ := hd
+  have hh : D*e = z^2 := by grind
+  have nn : 0 ≤ D*e := by rw [hh]; exact Int.sq_nonneg _
+  have pd : 0 < D := by
+    by_cases h : D < 0
+    · have := Int.mul_neg_of_neg_of_pos h (show 0 < e by omega)
+      omega
+    · omega
+  have pe : 0 ≤ e := by
+    by_cases h : e < 0
+    · have := Int.mul_neg_of_pos_of_neg pd h
+      omega
+    · omega
+  exact ⟨D, e, pd, pe, by omega, hh⟩
+
+theorem divisor5 {g : Int} (hp : 0 < g) (hd : g ∣ 5) : g = 1 ∨ g = 5 := by
+  have := Int.le_of_dvd (by decide : (0 : Int) < 5) hd
+  have h : g = 1 ∨ g = 2 ∨ g = 3 ∨ g = 4 ∨ g = 5 := by omega
+  rcases h with h|h|h|h|h <;> subst g <;> first | decide | exact absurd hd (by decide)
+
+theorem square8 (x : Int) : x^2 % 8 = 0 ∨ x^2 % 8 = 1 ∨ x^2 % 8 = 4 := by
+  rw [show x^2 = x*x by grind, Int.mul_emod]
+  have z : x%8=0 ∨ x%8=1 ∨ x%8=2 ∨ x%8=3 ∨ x%8=4 ∨ x%8=5 ∨ x%8=6 ∨ x%8=7 := by omega
+  rcases z with h|h|h|h|h|h|h|h <;> rw [h] <;> decide
+
+/-- Only the twist 5 survives the 2-adic condition. -/
+theorem descent {r c w : Int} (hrc : r.gcd c = 1)
+    (ha : A r c % 8 = 5) (hw : w^2 = Qhom (r^2) (c^2)) :
+    ∃ s t : Int, A r c = 5*s^2 + 40*t^2 ∧ N r c ^ 2 = 25*s^2*t^2 := by
+  have hp : 0 < A r c := by
+    have hr := Int.sq_nonneg (r^2)
+    have hc := Int.sq_nonneg (c^2)
+    have hm := Int.mul_nonneg (Int.sq_nonneg r) (Int.sq_nonneg c)
+    have eq : A r c = 5*(r^2)^2 + 12*(r^2*c^2) + 4*(c^2)^2 := by unfold A; grind
+    omega
+  rw [norm_identity] at hw
+  obtain ⟨D,e,pd,pe,eq,prod⟩ := split_norm hp (by omega) hw
+  obtain ⟨g,s,t,pg,hz,hs,ht⟩ := split_square pd pe prod
+  have hd : g ∣ A r c := ⟨s^2 + 8*t^2, by rw [eq,hs,ht]; grind⟩
+  rcases divisor5 pg (common_divisor hrc (by omega) hd hz) with h|h
+  · subst g
+    have := square8 s
+    omega
+  · subst g
+    exact ⟨s,t,by omega,by rw [← prod, hs, ht]; grind⟩
+
+theorem madd {a b c d n : Int} (h : a%n=b%n) (k : c%n=d%n) :
+    (a+c)%n=(b+d)%n := by rw [Int.add_emod, h, k, ← Int.add_emod]
+theorem msub {a b c d n : Int} (h : a%n=b%n) (k : c%n=d%n) :
+    (a-c)%n=(b-d)%n := by rw [Int.sub_emod, h, k, ← Int.sub_emod]
+theorem mmul {a b c d n : Int} (h : a%n=b%n) (k : c%n=d%n) :
+    (a*c)%n=(b*d)%n := by rw [Int.mul_emod, h, k, ← Int.mul_emod]
+theorem mpow {a b n : Int} {m : Nat} (h : a%n=b%n) :
+    (a^m)%n=(b^m)%n := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [Int.pow_succ, Int.pow_succ]; exact mmul ih h
+
+theorem Amod (r c n : Int) :
+    A r c % n = (5*(r^2%n)^2 + 12*(r^2%n)*(c^2%n) + 4*(c^2%n)^2)%n := by
+  rw [show A r c = 5*(r^2)^2 + 12*r^2*c^2 + 4*(c^2)^2 by unfold A; grind]
+  repeat' first | rfl | exact (Int.emod_emod _ _).symm | apply madd | apply mmul | apply mpow
+
+theorem Qmod (x y : Int) :
+    Qhom x y % 7 = Qhom (x%7) (y%7) % 7 := by
+  unfold Qhom
+  repeat' first | rfl | exact (Int.emod_emod _ _).symm | apply msub | apply madd | apply mmul | apply mpow
+
+theorem conic_odd {r c l : Int} (h : r.gcd c = 1) (k : r^2 + l^2 = 2*c^2) :
+    A r c % 8 = 5 := by
+  have hr := square8 r
+  have hc := square8 c
+  have hl := square8 l
+  have hr' : r % 2 = 1 → r^2 % 8 = 1 := by
+    intro hy
+    have hh : r^2 % 2 = 1 := by rw [show r^2 = r*r by grind, Int.mul_emod, hy]; decide
+    omega
+  have hc' : c % 2 = 1 → c^2 % 8 = 1 := by
+    intro hy
+    have hh : c^2 % 2 = 1 := by rw [show c^2 = c*c by grind, Int.mul_emod, hy]; decide
+    omega
+  have hc0 : c % 2 = 0 → c^2 % 2 = 0 := by
+    intro hy
+    rw [show c^2 = c*c by grind, Int.mul_emod, hy]
+    decide
+  have unit : r % 2 ≠ 0 ∨ c % 2 ≠ 0 := by
+    by_cases hr0 : r % 2 = 0
+    · right
+      intro hh
+      have := Int.gcd_eq_one_iff.mp h 2 (by omega) (by omega)
+      omega
+    · exact Or.inl hr0
+  rw [Amod, show r^2%8=1 by omega, show c^2%8=1 by omega]
+  decide
+
+def QR (x : Int) : Prop := x=0 ∨ x=1 ∨ x=2 ∨ x=4
+
+theorem square7 (x : Int) : QR (x^2 % 7) := by
+  rw [show x^2 = x*x by grind, Int.mul_emod]
+  have z : x%7=0 ∨ x%7=1 ∨ x%7=2 ∨ x%7=3 ∨ x%7=4 ∨ x%7=5 ∨ x%7=6 := by omega
+  unfold QR
+  rcases z with h|h|h|h|h|h|h <;> rw [h] <;> decide
+
+theorem local7 {r c l w : Int} (h : r.gcd c = 1) (k : r^2 + l^2 = 2*c^2)
+    (hw : w^2 = Qhom (r^2) (c^2)) :
+    r^2 % 7 = 0 ∧ (c^2 % 7 = 1 ∨ c^2 % 7 = 2 ∨ c^2 % 7 = 4) := by
+  have hc : c^2 % 7 ≠ 0 := by
+    intro hz
+    have hr := square7 r
+    have hl := square7 l
+    unfold QR at hr hl
+    have sq : r^2 % 7 = 0 := by omega
+    have div : ∀ a : Int, a^2 % 7 = 0 → 7 ∣ a := by
+      intro a ha
+      rw [show a^2 = a*a by grind, Int.mul_emod] at ha
+      have z : a%7=0 ∨ a%7=1 ∨ a%7=2 ∨ a%7=3 ∨ a%7=4 ∨ a%7=5 ∨ a%7=6 := by omega
+      rcases z with b|b|b|b|b|b|b <;> rw [b] at ha <;> first | omega | exact absurd ha (by decide)
+    have := Int.gcd_eq_one_iff.mp h 7 (div r sq) (div c hz)
+    omega
+  have hl := square7 l
+  have hq := square7 w
+  rw [hw,Qmod] at hq
+  unfold QR at hl hq
+  have hc' : c^2%7=1 ∨ c^2%7=2 ∨ c^2%7=4 := by
+    have := square7 c
+    unfold QR at this
+    omega
+  refine ⟨?_,hc'⟩
+  rcases square7 r with a|a|a|a
+  · exact a
+  all_goals
+    rcases hc' with b|b|b <;> rw [a,b] at hq <;> first | exact absurd hq (by decide) | omega
+
+theorem obstruction7 {r c s t : Int} (hr : r^2 % 7 = 0)
+    (hc : c^2%7=1 ∨ c^2%7=2 ∨ c^2%7=4)
+    (ha : A r c = 5*s^2 + 40*t^2) (hn : N r c ^ 2 = 25*s^2*t^2) : False := by
+  have h0 : (25*s^2*t^2) % 7 = 0 := by
+    rw [← hn, show N r c ^ 2 = r^2 * (c*(3*r^2-2*c^2))^2 by unfold N; grind,
+        Int.mul_emod, hr]
+    simp
+  have h1 := Amod r c 7
+  rw [ha, hr] at h1
+  have h2 : (5*s^2 + 40*t^2)%7 = (5*(s^2%7) + 40*(t^2%7))%7 := by
+    repeat' first | rfl | exact (Int.emod_emod _ _).symm | apply madd | apply mmul
+  have h3 : (25*s^2*t^2)%7 = (25*(s^2%7)*(t^2%7))%7 := by
+    repeat' first | rfl | exact (Int.emod_emod _ _).symm | apply mmul
+  rw [h2] at h1
+  rw [h3] at h0
+  rcases square7 s with a|a|a|a <;> rcases square7 t with b|b|b|b <;>
+    rw [a,b] at h0 h1 <;> try exact absurd h0 (by decide)
+  all_goals rcases hc with d|d|d <;> rw [d] at h1 <;> exact absurd h1 (by decide)
+
+/-- The two square constraints are incompatible on the primitive conic. -/
+theorem primitive_empty {r c l w : Int} (h : r.gcd c = 1)
+    (k : r^2 + l^2 = 2*c^2) (hw : w^2 = Qhom (r^2) (c^2)) : False := by
+  obtain ⟨s,t,ha,hn⟩ := descent h (conic_odd h k) hw
+  obtain ⟨hr,hc⟩ := local7 h k hw
+  exact obstruction7 hr hc ha hn
+
+/-- Cancel the full gcd, including its fourth power in the square root. -/
+theorem conic_empty {r c l w : Int} (hc : c ≠ 0)
+    (k : r^2 + l^2 = 2*c^2) (hw : w^2 = Qhom (r^2) (c^2)) : False := by
+  let g : Int := r.gcd c
+  have gp : g ≠ 0 := by
+    have := Int.gcd_pos_of_ne_zero_right r hc
+    unfold g
+    omega
+  have hr : r = g*(r/g) := (Int.mul_ediv_cancel' (Int.gcd_dvd_left _ _)).symm
+  have hh : c = g*(c/g) := (Int.mul_ediv_cancel' (Int.gcd_dvd_right _ _)).symm
+  have hl : g ∣ l := by
+    apply (Int.pow_dvd_pow_iff (n := 2) (by decide)).mp
+    rw [show l^2 = 2*c^2 - r^2 by omega, hr, hh]
+    exact ⟨2*(c/g)^2 - (r/g)^2, by grind⟩
+  have scale : w^2 = (g^4)^2 * Qhom ((r/g)^2) ((c/g)^2) := by
+    rw [hw]
+    conv => lhs; rw [hr, hh]
+    unfold Qhom
+    grind
+  have hgw : g^4 ∣ w :=
+    (Int.pow_dvd_pow_iff (n := 2) (by decide)).mp ⟨_, scale⟩
+  obtain ⟨u,hu⟩ := hl
+  obtain ⟨v,hv⟩ := hgw
+  apply primitive_empty (r := r/g) (c := c/g) (l := u) (w := v)
+    (Int.gcd_ediv_gcd_ediv_gcd_of_ne_zero_right hc)
+  · apply Int.eq_of_mul_eq_mul_left (Int.pow_ne_zero (m := 2) gp)
+    rw [hr,hh,hu] at k
+    grind
+  · apply Int.eq_of_mul_eq_mul_left (Int.pow_ne_zero (m := 2) (Int.pow_ne_zero (m := 4) gp))
+    rw [hv] at scale
+    rw [← scale]
+    exact Int.mul_pow.symm
+
+end P1
+
+/-- The genus-seven section has no rational points. -/
+theorem abdefhjGenus7RationalPointsClassified : AbdefhjGenus7RationalPointsClassified := by
+  intro ⟨u,v,w,h,hw⟩
+  have hc : Cq u v ≠ 0 := by
+    unfold Cq
+    intro he
+    have hu := Int.sq_nonneg u
+    have hv := Int.sq_nonneg v
+    have eq (a : Int) (ha : a^2 = 0) : a = 0 := by
+      rw [show a^2 = a*a by grind] at ha
+      exact (Int.mul_eq_zero.mp ha).elim id id
+    exact h.elim (fun h => h (eq u (by omega))) (fun h => h (eq v (by omega)))
+  apply P1.conic_empty (r := Rq u v) (l := Lq u v) (w := w) hc
+  · unfold Rq Lq Cq
+    grind
+  · rw [← Hhom_eq_pullback, ← hw]
+    grind
+
+public theorem empty (u v w : Int) (h : u ≠ 0 ∨ v ≠ 0) (hw : w * w = Hhom u v) : False :=
+  abdefhjGenus7RationalPointsClassified ⟨u,v,w,h,hw⟩
+end MagicSquaresMathlib.Descent

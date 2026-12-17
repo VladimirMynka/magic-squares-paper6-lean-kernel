@@ -1,0 +1,193 @@
+DeepKernelCert | finite domains and source text
+All indices start at zero. The two modules below are reproduced in full.
+
+Octic.evaluateGrid. Scalars A,B followed by eight groups of eight in order
+x^4, x^2 y, x^3, xy, x^2, y, x, 1 with y^2=x^3+Ax+B. Let Qk be section k
+squared in this ring. Each equation gives pure degrees 0..8 then mixed 0..6.
+Q2 + Q0 - 2Q1 = 0
+Q4 + Q0 - Q3 - Q1 = 0
+Q5 + 2Q0 - Q3 - 2Q1 = 0
+Q6 + Q0 - 2Q3 = 0
+Q7 + 2Q0 - 2Q3 - Q1 = 0
+Negative coefficients use representatives modulo 125. Octic.reduction takes
+A,B = 4,0 and the four arrays transpose fourth, second, transpose second,
+fourth with entry permutation [4,7,3,6,2,5,1,0] in each block. See t, f,
+second, fourth below for the digits. checkCase 0..3 tests rank 64, 25 distinct
+first lifts per reduction and all 100 failures at the next step.
+
+Line.entries. In F5[X], D=2,4, m=1..D/2, a(0)=h(0)=1, b(0)=j=0 or 2.
+All tails through m,m,D-2m respectively. u=1,2 respectively.
+t=u(a^2+3ab+4b^2), w=u(a^2+b^2). Skip j=0 and w=t together.
+T=h*t must have degree D, zero next coefficient and no root at 1,2,3,4.
+Record (T,(h*w)^2). For each distinct T delete T^2 and deduplicate values.
+Take ordered pairs with replacement. Line.rejected uses t=T^2, x=v-t, z=w-t.
+Require t+x+2z square, t unequal to v+w, z unequal to c*x for c=1..4,
+and at least two squares among t+x+z, t+2x+z, t+2x+2z. Zero is square.
+The counts before grouping and after pairing are 8/18 and 282/1664.
+All pairs rejected. No larger degree or extension field is covered.
+
+namespace DeepKernelCert.Octic
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+-- First-lift witnesses I–IV from EightNineCurves, with its pole order convention.
+-- Four lifts modulo 25 in the jet table order. After A,B each group of eight
+-- is in the basis x^4, x^2*y, x^3, x*y, x^2, y, x, 1.
+def lifts : List (List Nat) := [
+  [4,5,1,0,10,0,24,0,5,16,11,23,12,9,20,22,22,14,21,11,10,15,4,6,5,11,11,2,12,16,20,3,22,14,21,0,23,0,7,0,2,1,6,13,10,20,19,23,5,21,21,14,10,10,4,19,5,11,6,12,10,5,19,2,5,21],
+  [4,20,1,0,15,0,24,0,20,16,11,11,13,12,20,4,3,14,21,2,15,20,4,17,20,11,11,14,13,13,20,21,3,14,21,0,2,0,7,0,23,1,6,16,15,10,19,11,20,21,21,23,15,5,4,8,20,11,6,9,15,15,19,14,20,21],
+  [4,20,1,0,15,0,24,0,20,16,11,14,13,13,20,21,3,14,21,23,15,5,4,8,20,11,11,11,13,12,20,4,3,14,21,0,2,0,7,0,23,1,6,9,15,15,19,14,20,21,21,2,15,20,4,17,20,11,6,16,15,10,19,11,20,21],
+  [4,5,1,0,10,0,24,0,5,16,11,2,12,16,20,3,22,14,21,14,10,10,4,19,5,11,11,23,12,9,20,22,22,14,21,0,23,0,7,0,2,1,6,12,10,5,19,2,5,21,21,11,10,15,4,6,5,11,6,13,10,20,19,23,5,21]]
+
+-- Pack positive polynomial coefficients in base 2^40. A section is a + b*y.
+def baseX : Nat := 1 <<< 40
+def sectionSq (p : Nat) (k : Nat) : Nat :=
+  let c := fun j => (p >>> (6*(2+8*k+j))) % 64
+  let x := baseX
+  let a := c 7 + x*(c 6 + x*(c 4 + x*(c 2 + x*c 0)))
+  let b := c 5 + x*(c 3 + x*c 1)
+  a*a + b*b*(x^3+(p%64)*x+(p/64)%64) + (2*a*b <<< 360)
+
+-- 16 coefficients per grid relation, pure powers first. Negative multipliers
+-- have 125 added. Only residues mod 125 will be used.
+def evaluateGrid (p : List Nat) : Nat :=
+  let q := sectionSq (p.foldr (fun v z => v + 64*z) 0)
+  let row := fun k =>
+    let i := k/3
+    let j := k%3
+    q k + (i+j-1)*q 0 + (125-i)*q 3 + (125-j)*q 1
+  [2,4,5,6,7].foldr (fun k a => row k + (a <<< 640)) 0
+
+def coord (p i : Nat) := (p >>> (40*i)) % baseX
+def column (p : Nat) := (List.range 80).foldr
+    (fun i a => (coord p i / 25) % 5 + (a <<< 6)) 0
+
+-- Lane entries after a scaled addition are at most 20. Add 27 per lane
+-- to detect entries >= 5 via bit five; the guard never overflows a lane.
+def lanes : Nat := ((1 <<< 480)-1)/63
+def subFive (v : Nat) := v - 5 * (((v + 27*lanes) &&& (32*lanes)) >>> 5)
+def small (v : Nat) := subFive (subFive (subFive (subFive v)))
+def digit (v i : Nat) := (v >>> (6*i)) % 64
+def eliminate (v : Nat) (entry : Nat × Nat) :=
+  let c := digit v entry.1
+  if c == 0 then v else small (v+(5-c)*entry.2)
+def insertCol (piv : List (Nat × Nat)) (w : Nat) :=
+  let v := piv.foldl eliminate w
+  if v == 0 then piv else
+    let i := (v ^^^ (v-1)).log2 / 6
+    piv ++ [(i, small (v * [0,1,3,2,4][digit v i]!))]
+
+-- Independent reduction data in the affine basis of Appendix B, block 3.
+def t : List Nat := [1,0,4,0,1,0,0,0]
+def f (k : Nat) := [1,0,4,0,1,k,0,k]
+def second := [t,[4,3,0,3,1,4,2,1],f 2,[4,3,0,3,1,1,3,4],
+  [1,3,2,2,1,0,0,0],f 1,f 3,f 4]
+def fourth := [t,[4,2,0,2,1,3,1,2],f 4,[4,2,0,2,1,2,4,3],
+  [1,2,2,3,1,0,0,0],f 2,f 1,f 3]
+def transpose (v : List (List Nat)) := [0,3,6,1,4,7,2,5].map fun i => v[i]!
+def reduction (i : Nat) :=
+  let v := [transpose fourth,second,transpose second,fourth][i]!
+  [4,0] ++ v.flatMap fun w => [4,7,3,6,2,5,1,0].map fun j => w[j]!
+
+-- Finite differences at step 25, including BOTH curve coefficients.
+def jacobian (p : List Nat) :=
+  let r := column (evaluateGrid p)
+  (List.range 66).map fun i =>
+    small (column (evaluateGrid (p.set i (p[i]! + 25))) + 4*r)
+
+def firstLift (p : List Nat) (a b : Nat) :=
+  (List.range 66).map fun i =>
+    let s := if i < 2 then 0 else p[i]!
+    let w := if i == 0 then 4 else if i == 1 then 6 else
+      10 - [8,7,6,5,4,3,2,0][(i-2)%8]!
+    (p[i]! + 5*(a*s + b*w*p[i]!)) % 25
+
+def obstructed (piv : List (Nat × Nat)) (p : List Nat) :=
+  let r := evaluateGrid p
+  (List.range 80).all (fun i => coord r i % 25 == 0) &&
+    piv.foldl eliminate (column r) != 0
+
+def checkCase (i : Nat) : Bool :=
+  let p := lifts[i]!
+  let piv := (jacobian p).foldl insertCol []
+  let ps := (List.range 25).map fun j => firstLift p (j/5) (j%5)
+  p.length == 66 && p.map (· % 5) == reduction i &&
+    piv.length == 64 &&
+    (ps.map (fun q => (q[0]!, q[2]!))).eraseDups.length == 25 &&
+    ps.all (obstructed piv)
+
+theorem obstructionI : checkCase 0 = true := by decide +kernel
+theorem obstructionII : checkCase 1 = true := by decide +kernel
+theorem obstructionIII : checkCase 2 = true := by decide +kernel
+theorem obstructionIV : checkCase 3 = true := by decide +kernel
+end DeepKernelCert.Octic
+namespace DeepKernelCert.Line
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+-- Polynomial digits from constant term upwards. Used only for D ≤ 4.
+def coeff (p i : Nat) := (p >>> (16*i)) % 65536
+def red (d p : Nat) :=
+  (List.range (d+1)).foldr (fun i a => coeff p i % 5 + (a <<< 16)) 0
+def tails : Nat → List Nat
+  | 0 => [0]
+  | n+1 => (tails n).flatMap fun p => (List.range 5).map fun c => (p+c) <<< 16
+
+def admissible (d t : Nat) :=
+  coeff t d != 0 && coeff t (d-1) == 0 &&
+  [1,2,3,4].all fun c =>
+    (List.range (d+1)).foldr (fun i a => coeff t i + c*a) 0 % 5 != 0
+
+def entries (d : Nat) :=
+  (List.range (d/2)).flatMap fun k =>
+    let m := k+1
+    (tails m).flatMap fun x =>
+    (tails m).flatMap fun y =>
+    [0,2].flatMap fun j =>
+      let a := 1+x
+      let b := j+y
+      let u := if j == 0 then 1 else 2
+      let t := red (2*m) (u*(a*a + 3*a*b + 4*b*b))
+      let w := red (2*m) (u*(a*a + b*b))
+      if j == 0 && w == t then [] else
+      (tails (d-2*m)).filterMap fun h =>
+        let v := red d ((1+h)*t)
+        if admissible d v then
+          let z := red d ((1+h)*w)
+          some (v,red (2*d) (z*z))
+        else none
+
+-- Force the leading root and successively match the next coefficients.
+def square (d p : Nat) : Bool :=
+  if p == 0 then true else
+  let k := (p ^^^ (p-1)).log2 / 16
+  let c := coeff p k
+  if k%2 != 0 || (c != 1 && c != 4) then false else
+  let z := if c == 1 then 1 else 2
+  let inv := if c == 1 then 3 else 4
+  let root := (List.range (d-k/2)).foldl (fun r i =>
+    let j := k+i+1
+    let a := (coeff p j + 4*coeff (r*r) j)*inv % 5
+    r + (a <<< (16*(k/2+i+1)))) (z <<< (16*(k/2)))
+  red (2*d) (root*root) == p
+
+def rejected (d t v w : Nat) :=
+  let x := red (2*d) (v+4*t)
+  let z := red (2*d) (w+4*t)
+  let ok := fun i j => square d (red (2*d) (t+i*x+j*z))
+  !ok 1 2 || t == red (2*d) (v+w) ||
+  [1,2,3,4].any (fun c => z == red (2*d) (c*x)) ||
+  ([ok 1 1,ok 2 1,ok 2 2].count true < 2)
+
+def run (d : Nat) :=
+  let es := entries d
+  let ts := (es.map Prod.fst).eraseDups
+  let pairs := ts.flatMap fun q =>
+    let t := red (2*d) (q*q)
+    let ws := (es.filterMap fun (v,w) => if v == q && w != t then some w else none).eraseDups
+    ws.flatMap fun v => ws.map fun w => (t,v,w)
+  (es.length,pairs.length,pairs.all fun (t,v,w) => rejected d t v w)
+
+theorem degreeTwo : run 2 = (8,18,true) := by decide +kernel
+theorem degreeFour : run 4 = (282,1664,true) := by decide +kernel
+end DeepKernelCert.Line

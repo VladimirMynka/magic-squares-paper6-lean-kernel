@@ -1,0 +1,53 @@
+Six-paper inventory | historical evidence, one entry per distinct printed name per package
+Source of pins: GET https://certxiv.org/api/v1/papers/certxiv:2612.00NNN
+Use verification_jobs with earned_tcb TCB-0, including the job IDs below.
+For each pin read evidence/axiom_report.txt via git show COMMIT:evidence/axiom_report.txt.
+Join wrapped lines through the closing bracket (Paper 1). Count quoted declaration
+names. Counts in parentheses are disjoint exact dependency sets in this order
+none / propext / propext+Quot.sound / propext+Classical.choice+Quot.sound.
+
+1  certxiv:2612.00111v3  aiXiv:2612.04755  job-f72725399b96
+https://github.com/VladimirMynka/magic-squares-paper1-five-of-nine
+ced61d5d160b060e83e8d772420673715658e87f
+243 (22/22/11/188) SHA256 3bbffbd4f617ac62c180697835e35971680176afb28e76ae6622a64f7dec258b
+
+2  certxiv:2612.00113v2  aiXiv:2612.04756  job-28696a7b4bdd
+https://github.com/VladimirMynka/magic-squares-paper2-six-of-nine
+61457b483a4ad3998a25b05d1abcc0dc17ec9346
+263 (20/15/10/218) SHA256 f3d2055d2845968dfb54ce4f0e95237601c1d7d1230d3b51fbb2e0ab5cc6eb62
+
+3  certxiv:2612.00114v3  aiXiv:2612.04758  job-7680369eee45
+https://github.com/VladimirMynka/magic-squares-paper3-picard-brauer
+7a743dfc17e957a7da399b8113ba7543fcd68bda
+433 (4/129/5/295) SHA256 4dd428d358f607479b1afea597977eb03561283f9691a10f7148ac5dca53e0d2
+
+4  certxiv:2612.00123v1  aiXiv:2612.04759  job-0108288593ac
+https://github.com/VladimirMynka/magic-squares-paper4-low-genus
+2511689e22b0996843c9128f9fc0281188184984
+249 (23/13/27/186) SHA256 2f582c0f3f63a450e10739709cf332f9468a0379886fcdf5694e37110fe9ed33
+
+5  certxiv:2612.00124v1  aiXiv:2612.04760  job-558612e31c20
+https://github.com/VladimirMynka/magic-squares-paper5-hyperbolicity
+813f2383cfdc309942a3037e3f4dc42d5ff2dc78
+237 (38/83/22/94) SHA256 82e77295c96b9cffe86208118ece8d8dfe8970f57ce5a93a14eaa823009343e0
+
+6  certxiv:2612.00125v1  aiXiv:2612.04761  job-ce177a4ffa1b
+https://github.com/VladimirMynka/magic-squares-paper6-lean-kernel
+636526cbf340b8104e61daf9be7c1074d93ccd7a
+122 (2/83/0/37) SHA256 d2bffa6bb372233592276cc5c84ac493eac05a422d212c2af83b70c968b87369
+
+The 1,547 focused names include 237 in Paper 5. The 183 Mathlib names belong to the separate companion audit. Adding 310 archive-only names gives 2,040.
+
+At the Paper 5 pin, `evidence/archive.txt` (SHA-256 `688f4b1cf4ff3d49844de2f6e1f2d6184918f0723eccc068d5198e411fbd8c5f`) records 374 Wave4L names. The intersection with `evidence/axiom_report.txt` consists of the 64 core names from `lean/hyperbolicity-jets-cert/Certificates/Wave4_L_Core.lean`. The remaining 310 have 10 axiom-free, 200 propext-only and 100 three-standard-axiom entries. Their report rows in archive order have SHA-256 `03f6f49585637483a07d671870fcf4439fe716f712ece70fde305ce9e41bd374`.
+
+The complete source is [lean/open-problems/OpenProblems/Wave4_L_Hyperbolicity.lean](https://github.com/VladimirMynka/magic-squares-lean/blob/5bdf5da4b825496e7cccfe3bd6134349ab5eb1a2/lean/open-problems/OpenProblems/Wave4_L_Hyperbolicity.lean) (SHA-256 `235ba534e7eac12eb141a45d2659a19d81a8fc0eddb4ee83313abd5f1820b892`). The 310 are outside both focused replays for Papers 5 and 6.
+
+Core source SHA256 0e334b1b424ca690ce2b5a4b51b68c679bdd4ab0427074c5777d29e130dee725
+Archive distribution 374 (25/209/9/131). Intersection 64 (15/9/9/31).
+Archive-only 310 (10/200/0/100). From the pinned Paper 5 checkout run
+awk -F"'" 'NR==FNR {seen[$2]=1;next} /^\047/ && !($2 in seen)' evidence/axiom_report.txt evidence/archive.txt | sha256sum
+The digest includes LF after each line. Exclude the command banner.
+Mathlib companion at the Paper 6 pin, evidence/mathlib_axiom_report.txt
+183 (0/0/0/183) SHA256 d2a9dfe060a0e9f375c8a92a72a316b27a7d2044dc96227cf332ed8dedadd39a
+The reports record transitive axiom dependencies of the named declarations.
+They do not certify every line of a repository or every geometric interpretation.
